@@ -102,6 +102,36 @@ whoop-mcp
 
 ## Architecture
 
+```mermaid
+flowchart LR
+  subgraph CLI[CLI / TUI]
+    WhoopCLI[WhoopCLI]
+    WhoopTUI[WhoopTUI]
+  end
+
+  subgraph Core[Core Library]
+    WhoopCore[WhoopCore]
+    Auth[Auth (OAuth + Keychain)]
+    API[API Client]
+    Models[Models]
+  end
+
+  subgraph MCP[MCP Server]
+    WhoopMCP[WhoopMCP]
+  end
+
+  WhoopCLI --> WhoopCore
+  WhoopTUI --> WhoopCore
+  WhoopMCP --> WhoopCore
+
+  WhoopCore --> Auth
+  WhoopCore --> API
+  WhoopCore --> Models
+
+  Auth --> API
+  API --> WhoopAPI[(WHOOP API)]
+```
+
 ```
 Sources/
 ├── WhoopCore/          # Core library
